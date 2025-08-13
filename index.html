@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clássicos da Música</title>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --fonte-base: 18px;
+      --contraste-bg: #000;
+      --contraste-fg: #fff;
+      --bg-claro: #fdf6f0;
+      --fg-escuro: #2c2c2c;
+      --cor-principal: #6b0f1a; /* vinho elegante */
+      --cor-secundaria: #d4af37; /* dourado */
+      --cor-nav: #4a1c24; /* bordô escuro */
+      --cor-botao: #6b0f1a;
+      --cor-botao-hover: #a12333;
+    }
+
+    html {
+      scroll-behavior: smooth; /* smooth scrolling */
+    }
+
+    body {
+      font-family: 'Merriweather', serif;
+      background-color: var(--bg-claro);
+      color: var(--fg-escuro);
+      font-size: var(--fonte-base);
+      margin: 0;
+      padding: 0;
+      transition: all 0.3s ease;
+    }
+
+    header {
+      background-color: var(--cor-principal);
+      color: var(--cor-secundaria);
+      padding: 2rem 1rem;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      margin: 0;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.4);
+    }
+
+    header p {
+      font-size: 1.2rem;
+      font-style: italic;
+      margin-top: 0.5rem;
+    }
+
+    nav {
+      background-color: var(--cor-nav);
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      padding: 1rem 0;
+      font-weight: bold;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      position: sticky;
+      top: 6rem;
+      z-index: 999;
+    }
+
+    nav a {
+      color: var(--cor-secundaria);
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--bg-claro);
+      transform: scale(1.05);
+    }
+
+    .acessibilidade {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin: 1rem 0;
+      flex-wrap: wrap;
+    }
+
+    .conteudo {
+      max-width: 900px;
+      margin: auto;
+      padding: 2rem;
+    }
+
+    .botao {
+      padding: 0.5rem 1.2rem;
+      font-size: 1rem;
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+      background-color: var(--cor-botao);
+      color: var(--cor-secundaria);
+      transition: 0.3s;
+      font-weight: bold;
+    }
+
+    .botao:hover {
+      background-color: var(--cor-botao-hover);
+    }
+
+    .modo-contraste {
+      background-color: var(--contraste-bg) !important;
+      color: var(--contraste-fg) !important;
+    }
+
+    img {
+      display: block;
+      margin: 1rem auto;
+      max-width: 100%;
+      height: auto;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeInUp 1s forwards;
+    }
+
+    img:hover {
+      transform: scale(1.03);
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.5);
+    }
+
+    h2 {
+      color: var(--cor-principal);
+      border-bottom: 2px solid var(--cor-secundaria);
+      padding-bottom: 0.3rem;
+      margin-top: 2rem;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 1s forwards;
+    }
+
+    h3::before {
+      content: "🎵 ";
+    }
+
+    .curiosidades {
+      margin-top: 0.5rem;
+      padding-left: 1.5rem;
+      list-style-type: square;
+    }
+
+    li {
+      margin-bottom: 0.5rem;
+    }
+
+    section div {
+      margin-bottom: 2rem;
+      padding: 1rem;
+      border-radius: 12px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeInUp 1s forwards;
+    }
+
+    section div:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      background-color: #fff5eb;
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 id="titulo">Clássicos da Música</h1>
+    <p id="descricao">Explore o mundo da música clássica com acessibilidade</p>
+  </header>
+
+  <nav>
+    <a href="#inicio" id="navInicio">Início</a>
+    <a href="#compositores" id="navCompositores">Compositores</a>
+    <a href="#obras" id="navObras">Obras Famosas</a>
+    <a href="#curiosidadesGerais" id="navCuriosidades">Curiosidades</a>
+  </nav>
+
+  <div class="acessibilidade">
+    <button class="botao" onclick="aumentarFonte()">A+</button>
+    <button class="botao" onclick="diminuirFonte()">A-</button>
+    <button class="botao" onclick="alternarContraste()">Contraste</button>
+    <select class="botao" onchange="trocarIdioma(this.value)">
+      <option value="pt">Português</option>
+      <option value="es">Español</option>
+      <option value="en">English</option>
+    </select>
+  </div>
+
+  <main class="conteudo" id="inicio">
+    <h2 id="bemVindo">Bem-vindo!</h2>
+    <p id="textoIntro">
+      A música clássica é uma forma de arte atemporal que atravessa séculos. Neste site, você poderá conhecer grandes compositores como Beethoven, Mozart e Bach, além de ouvir suas principais obras.
+    </p>
+
+    <section id="compositores">
+      <h2 id="tituloCompositores">Compositores Famosos</h2>
+
+      <div>
+        <h3>Ludwig van Beethoven</h3>
+        <img src="imagens/beethoven.jpg" alt="Retrato de Beethoven" width="300">
+        <p id="bioBeethoven"></p>
+        <h4 id="curiosBeethovenTitulo"></h4>
+        <ul class="curiosidades" id="curiosBeethoven"></ul>
+      </div>
+
+      <div>
+        <h3>Wolfgang Amadeus Mozart</h3>
+        <img src="imagens/mozart.jpg" alt="Retrato de Mozart" width="300">
+        <p id="bioMozart"></p>
+        <h4 id="curiosMozartTitulo"></h4>
+        <ul class="curiosidades" id="curiosMozart"></ul>
+      </div>
+
+      <div>
+        <h3>Johann Sebastian Bach</h3>
+        <img src="imagens/bach.jpg" alt="Retrato de Bach" width="300">
+        <p id="bioBach"></p>
+        <h4 id="curiosBachTitulo"></h4>
+        <ul class="curiosidades" id="curiosBach"></ul>
+      </div>
+    </section>
+
+    <section id="obras">
+      <h2 id="tituloObras">Obras Clássicas</h2>
+      <ul>
+        <li id="obra1"></li>
+        <li id="obra2"></li>
+        <li id="obra3"></li>
+      </ul>
+    </section>
+
+    <section id="curiosidadesGerais">
+      <h2 id="tituloCuriosidadesGerais">Curiosidades sobre Música Clássica</h2>
+      <ul class="curiosidades" id="listaCuriosidadesGerais"></ul>
+    </section>
+  </main>
+
+  <script>
+    let fonteAtual = 18;
+    let contrasteAtivado = false;
+
+    function aumentarFonte() {
+      if (fonteAtual < 30) {
+        fonteAtual += 2;
+        document.documentElement.style.setProperty('--fonte-base', fonteAtual + 'px');
+      }
+    }
+
+    function diminuirFonte() {
+      if (fonteAtual > 12) {
+        fonteAtual -= 2;
+        document.documentElement.style.setProperty('--fonte-base', fonteAtual + 'px');
+      }
+    }
+
+    function alternarContraste() {
+      contrasteAtivado = !contrasteAtivado;
+      if (contrasteAtivado) {
+        document.body.classList.add('modo-contraste');
+      } else {
+        document.body.classList.remove('modo-contraste');
+      }
+    }
+
+    function atualizarLista(id, itens) {
+      const ul = document.getElementById(id);
+      ul.innerHTML = "";
+      itens.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        ul.appendChild(li);
+      });
+    }
+
+    function trocarIdioma(idioma) {
+      const textos = {
+        pt: {
+          titulo: "Clássicos da Música",
+          descricao: "Explore o mundo da música clássica com acessibilidade",
+          navInicio: "Início",
+          navCompositores: "Compositores",
+          navObras: "Obras Famosas",
+          navCuriosidades: "Curiosidades",
+          bemVindo: "Bem-vindo!",
+          textoIntro: "A música clássica é uma forma de arte atemporal que atravessa séculos. Neste site, você poderá conhecer grandes compositores como Beethoven, Mozart e Bach, além de ouvir suas principais obras.",
+          tituloCompositores: "Compositores Famosos",
+          tituloObras: "Obras Clássicas",
+          tituloCuriosidadesGerais: "Curiosidades sobre Música Clássica",
+          listaCuriosidadesGerais: [
+            "A música clássica começou por volta do século XI.",
+            "As sinfonias eram apresentações para grandes cortes e nobres.",
+            "O piano foi inventado na Itália no século XVIII.",
+            "A música clássica influencia muitos gêneros modernos."
+          ],
+          obra1: "Sinfonia nº 5 - Beethoven",
+          obra2: "Eine kleine Nachtmusik - Mozart",
+          obra3: "Tocata e Fuga em Ré Menor - Bach",
+          bioBeethoven: "Beethoven foi um compositor e pianista alemão, considerado um dos maiores gênios da música clássica. Suas obras marcaram a transição do período clássico para o romântico.",
+          curiosBeethovenTitulo: "Curiosidades:",
+          curiosBeethoven: ["Começou a perder a audição aos 26 anos.", "Compôs sua Nona Sinfonia completamente surdo.", "Gostava de caminhar na natureza para se inspirar."],
+          bioMozart: "Mozart foi um compositor austríaco do período clássico, prodígio musical que começou a compor aos 5 anos de idade e criou mais de 600 obras ao longo de sua vida.",
+          curiosMozartTitulo: "Curiosidades:",
+          curiosMozart: ["Compôs sua primeira sinfonia aos 8 anos.", "Viajava pela Europa ainda criança para se apresentar.", "Era conhecido por seu senso de humor peculiar."],
+          bioBach: "Bach foi um compositor e músico alemão do período barroco, mestre do contraponto e da fuga, deixando um legado imensurável na música ocidental.",
+          curiosBachTitulo: "Curiosidades:",
+          curiosBach: ["Teve 20 filhos, muitos deles músicos.", "Chegou a andar 400 km a pé para aprender com outro músico.", "Compunha música para a igreja toda semana."]
+        },
+         es: {
+          titulo: "Clásicos de la Música",
+          descricao: "Explora el mundo de la música clásica con accesibilidad",
+          navInicio: "Inicio",
+          navCompositores: "Compositores",
+          navObras: "Obras Famosas",
+          navCuriosidades: "Curiosidades",
+          bemVindo: "¡Bienvenido!",
+          textoIntro: "La música clásica es una forma de arte atemporal que ha perdurado durante siglos. En este sitio, podrás conocer a grandes compositores como Beethoven, Mozart y Bach, y escuchar sus obras más destacadas.",
+          tituloCompositores: "Compositores Famosos",
+          tituloObras: "Obras Clásicas",
+          tituloCuriosidadesGerais: "Curiosidades sobre Música Clásica",
+          listaCuriosidadesGerais: [
+            "La música clásica comenzó alrededor del siglo XI.",
+            "Las sinfonías eran presentaciones para cortes y nobles.",
+            "El piano fue inventado en Italia en el siglo XVIII.",
+            "La música clásica influye en muchos géneros modernos."
+          ],
+          obra1: "Sinfonía nº 5 - Beethoven",
+          obra2: "Eine kleine Nachtmusik - Mozart",
+          obra3: "Tocata y Fuga en Re Menor - Bach",
+          bioBeethoven: "Beethoven fue un compositor y pianista alemán, considerado uno de los más grandes genios de la música clásica. Sus obras marcaron la transición del período clásico al romántico.",
+          curiosBeethovenTitulo: "Curiosidades:",
+          curiosBeethoven: ["Comenzó a perder la audición a los 26 años.", "Compuso su Novena Sinfonía completamente sordo.", "Le gustaba caminar en la naturaleza para inspirarse."],
+          bioMozart: "Mozart fue un compositor austríaco del período clásico, un prodigio musical que comenzó a componer a los 5 años y creó más de 600 obras en su vida.",
+          curiosMozartTitulo: "Curiosidades:",
+          curiosMozart: ["Compuso su primera sinfonía a los 8 años.", "Viajaba por Europa desde niño para presentarse.", "Era conocido por su peculiar sentido del humor."],
+          bioBach: "Bach fue un compositor y músico alemán del período barroco, maestro del contrapunto y la fuga, dejando un legado inmensurable en la música occidental.",
+          curiosBachTitulo: "Curiosidades:",
+          curiosBach: ["Tuvo 20 hijos, muchos de ellos músicos.", "Llegó a caminar 400 km para aprender con otro músico.", "Compuso música para la iglesia cada semana."]
+        },
+        en: {
+          titulo: "Classical Music Highlights",
+          descricao: "Explore the world of classical music with accessibility",
+          navInicio: "Home",
+          navCompositores: "Composers",
+          navObras: "Famous Works",
+          navCuriosidades: "Fun Facts",
+          bemVindo: "Welcome!",
+          textoIntro: "Classical music is a timeless art form that has endured through centuries. On this site, you can learn about great composers like Beethoven, Mozart, and Bach, and listen to their most iconic works.",
+          tituloCompositores: "Famous Composers",
+          tituloObras: "Classical Works",
+          tituloCuriosidadesGerais: "Classical Music Fun Facts",
+          listaCuriosidadesGerais: [
+            "Classical music started around the 11th century.",
+            "Symphonies were performed for courts and nobles.",
+            "The piano was invented in Italy in the 18th century.",
+            "Classical music influences many modern genres."
+          ],
+          obra1: "Symphony No. 5 - Beethoven",
+          obra2: "Eine kleine Nachtmusik - Mozart",
+          obra3: "Toccata and Fugue in D minor - Bach",
+          bioBeethoven: "Beethoven was a German composer and pianist, considered one of the greatest geniuses in classical music. His works marked the transition from the Classical to the Romantic period.",
+          curiosBeethovenTitulo: "Fun Facts:",
+          curiosBeethoven: ["Started losing his hearing at age 26.", "Composed his Ninth Symphony completely deaf.", "Loved walking in nature for inspiration."],
+          bioMozart: "Mozart was an Austrian composer of the Classical period, a musical prodigy who began composing at the age of 5 and created over 600 works in his lifetime.",
+          curiosMozartTitulo: "Fun Facts:",
+          curiosMozart: ["Composed his first symphony at age 8.", "Traveled across Europe as a child to perform.", "Was known for his quirky sense of humor."],
+          bioBach: "Bach was a German composer and musician of the Baroque period, master of counterpoint and fugue, leaving an immeasurable legacy in Western music.",
+          curiosBachTitulo: "Fun Facts:",
+          curiosBach: ["Had 20 children, many of them musicians.", "Walked 400 km to learn from another musician.", "Composed music for the church every week."]
+        }
+      };
+
+
+      const t = textos[idioma];
+
+      document.getElementById('titulo').textContent = t.titulo;
+      document.getElementById('descricao').textContent = t.descricao;
+      document.getElementById('navInicio').textContent = t.navInicio;
+      document.getElementById('navCompositores').textContent = t.navCompositores;
+      document.getElementById('navObras').textContent = t.navObras;
+      document.getElementById('navCuriosidades').textContent = t.navCuriosidades;
+      document.getElementById('bemVindo').textContent = t.bemVindo;
+      document.getElementById('textoIntro').textContent = t.textoIntro;
+      document.getElementById('tituloCompositores').textContent = t.tituloCompositores;
+      document.getElementById('tituloObras').textContent = t.tituloObras;
+      document.getElementById('tituloCuriosidadesGerais').textContent = t.tituloCuriosidadesGerais;
+
+      atualizarLista('listaCuriosidadesGerais', t.listaCuriosidadesGerais);
+
+      document.getElementById('bioBeethoven').textContent = t.bioBeethoven;
+      document.getElementById('curiosBeethovenTitulo').textContent = t.curiosBeethovenTitulo;
+      atualizarLista('curiosBeethoven', t.curiosBeethoven);
+
+      document.getElementById('bioMozart').textContent = t.bioMozart;
+      document.getElementById('curiosMozartTitulo').textContent = t.curiosMozartTitulo;
+      atualizarLista('curiosMozart', t.curiosMozart);
+
+      document.getElementById('bioBach').textContent = t.bioBach;
+      document.getElementById('curiosBachTitulo').textContent = t.curiosBachTitulo;
+      atualizarLista('curiosBach', t.curiosBach);
+
+      document.getElementById('obra1').textContent = t.obra1;
+      document.getElementById('obra2').textContent = t.obra2;
+      document.getElementById('obra3').textContent = t.obra3;
+    }
+
+    trocarIdioma("pt"); // inicia com português
+  </script>
+</body>
+</html>
